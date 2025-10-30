@@ -1,2 +1,50 @@
-<h1>Books#show</h1>
+<h1><%= @book.title %>#show</h1>
 <p>Find me in app/views/books/show.html.erb</p>
+<p>
+  <strong>Author:</strong> <%= link_to @book.author.name, @book.author %><br>
+  <strong>First published:</strong> <%= @book.first_publish_year || "Unknown" %>
+</p>
+
+<% if @book.cover_id.present? %>
+  <img class="img-fluid mb-3"
+       src="https://covers.openlibrary.org/b/id/<%= @book.cover_id %>-L.jpg"
+       alt="<%= @book.title %> cover">
+<% end %>
+
+<h3>Description</h3>
+<% if @book.description.present? %>
+  <p><%= @book.description %></p>
+<% else %>
+  <p class="text-muted">No description available.</p>
+<% end %>
+
+<h3 class="mt-4">Reviews</h3>
+<% if @book.reviews.any? %>
+  <ul class="list-group mb-3">
+    <% @book.reviews.each do |r| %>
+      <li class="list-group-item d-flex justify-content-between align-items-start">
+        <div>
+          <strong><%= r.rating %>/5</strong><br>
+          <%= r.body %>
+        </div>
+        <%= button_to "Delete", book_review_path(@book, r),
+              method: :delete, class: "btn btn-sm btn-outline-danger" %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p class="text-muted">No reviews yet.</p>
+<% end %>
+
+<h4>Add a review</h4>
+<%= form_with model: [@book, @review], local: true do |f| %>
+  <div class="mb-2">
+    <%= f.label :rating %>
+    <%= f.number_field :rating, in: 1..5, class: "form-control", value: 5 %>
+  </div>
+  <div class="mb-2">
+    <%= f.label :body %>
+    <%= f.text_area :body, rows: 3, class: "form-control" %>
+  </div>
+  <%= f.submit "Submit", class: "btn btn-primary" %>
+<% end %>

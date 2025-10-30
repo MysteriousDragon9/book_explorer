@@ -1,2 +1,32 @@
-<h1>Authors#show</h1>
+<h1><%= @author.name %>#show</h1>
 <p>Find me in app/views/authors/show.html.erb</p>
+<h1><%= @author.name %></h1>
+<% if @author.birth_date.present? %>
+  <p><strong>Born:</strong> <%= @author.birth_date %></p>
+<% end %>
+<% if @author.bio.present? %>
+  <p><%= simple_format(@author.bio) %></p>
+<% end %>
+
+<h3 class="mt-4">Books</h3>
+<div class="row">
+  <% @books.each do |book| %>
+    <div class="col-md-4 mb-3">
+      <div class="card h-100">
+        <% if book.cover_id.present? %>
+          <img class="card-img-top"
+               src="https://covers.openlibrary.org/b/id/<%= book.cover_id %>-M.jpg"
+               alt="<%= book.title %> cover">
+        <% end %>
+        <div class="card-body">
+          <h5 class="card-title"><%= link_to book.title, book %></h5>
+          <p class="card-text"><strong>First published:</strong> <%= book.first_publish_year || "Unknown" %></p>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>
+
+<div class="mt-3">
+  <%= paginate @books %>
+</div>
