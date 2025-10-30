@@ -62,4 +62,6 @@ end
 gem "faraday" # HTTP Client for open Library Api
 gem "kaminari"
 gem "faker" # fake review
-gem "bootstrap", "~> 5.3" # style with bootstrap 5
+# gem "bootstrap", "~> 5.3" # style with bootstrap 5
+
+gem "cssbundling-rails", "~> 1.4"
